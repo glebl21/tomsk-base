@@ -58,8 +58,9 @@ select{height:44px;background:#fff;border:1.5px solid var(--line2);border-radius
   font-size:13px;color:var(--mut);cursor:pointer}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.btn{height:44px;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:0 14px;
-  font-weight:700;font-size:13.5px;cursor:pointer}
+.btn{height:44px;display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:0 14px;
+  font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--green);color:var(--green)}
 .btn.on{background:var(--green);border-color:var(--green);color:#fff}
 .btn.on:hover{color:#fff}
@@ -81,6 +82,9 @@ a.btn{text-decoration:none}
 .pri.C{background:#E9EEEB;color:var(--ink2)}
 .pri .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
 .seg-tag{font-size:12px;color:var(--ink2);background:#F1F5F2;border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.site-tag{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--green-soft);
+  border:1px solid #CFE6D8;color:var(--green)}
+.site-tag.none{background:var(--red-soft);border-color:#F0D6CF;color:var(--red)}
 .status{margin-left:auto;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
 .status.s-meeting,.status.s-client{background:var(--green-soft);color:var(--green)}
 .status.s-callback{background:var(--blue-soft);color:var(--blue)}
@@ -148,9 +152,9 @@ label.lbl{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:upp
 @media(max-width:560px){
   .wrap{padding:16px 12px 84px}
   .bar{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
-  .bar>.search{order:1;flex:1 1 calc(100% - 52px)}
-  #csv{order:2;flex:0 0 44px;width:44px;padding:0;font-size:0}
-  #csv::before{content:"↓";font-size:18px;line-height:1}
+  .bar>.search{order:1;flex:1 1 calc(100% - 64px)}
+  #csv{order:2;flex:0 0 56px;width:56px;padding:0;font-size:0}
+  #csv::before{content:"CSV";font-size:12px;font-weight:800;letter-spacing:.06em}
   .bar>.seg{order:3;flex:1 1 auto}
   #onlynew{order:4;flex:0 0 auto}
   #seg{order:5;flex:1 1 calc(50% - 4px)}
@@ -259,11 +263,11 @@ function card(x){
   const st=done?`<span class="status s-${r.s}">${ST[r.s]||r.s}</span>`:'';
   return `<article class="card ${done?'done':''}" onclick="openDrawer(${x.id})">
     <div class="tags"><span class="pri ${x.priority}"><span class="dot"></span>${PRI[x.priority]}</span>
-      <span class="seg-tag">${esc(x.segment)}</span>${st}</div>
+      <span class="seg-tag">${esc(x.segment)}</span>
+      <span class="site-tag ${x.website?'':'none'}">${x.website?'сайт есть':'сайта нет'}</span>${st}</div>
     <h3>${esc(x.name)}</h3>
     <div class="meta"><span><b>${stars(x.rating)}</b> ★</span><span>${x.reviews||0} отз.</span>
-      <span>${esc(x.category||'')}</span>
-      <span class="${x.website?'hassite':'nosite'}">${x.website?'сайт есть':'сайта нет'}</span></div>
+      <span>${esc(x.category||'')}</span></div>
     <a class="phone" href="tel:${esc(x.phone)}" onclick="event.stopPropagation()">${esc(x.phone||'—')}</a>
     <div class="addr">${esc(x.address||'адрес не указан')}</div>
     <div class="rows"><a class="btn green" href="tel:${esc(x.phone)}" onclick="event.stopPropagation()">Позвонить</a>
