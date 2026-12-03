@@ -159,6 +159,25 @@ label.lbl{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:upp
   transition:.18s;z-index:70;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* guide */
+.guide{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(12,26,18,.55);backdrop-filter:blur(4px)}
+.guide.on{display:flex}
+.gbox{width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line2);
+  border-radius:18px;padding:24px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gbox h2{margin:0 0 4px;font-size:24px;letter-spacing:-.4px}
+.gbox .gm{color:var(--mut);font-size:14px;margin-bottom:16px}
+.gstep{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.gstep b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#072014;
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.gstep p{margin:0;font-size:15px;line-height:1.45}
+.gstep small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.gkpi{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.gkpi span{font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);
+  border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+.gactions{display:flex;gap:8px;margin-top:16px}
+.gactions .btn{flex:1}
+
 @media(max-width:900px){
   .grid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
@@ -196,7 +215,8 @@ label.lbl{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:upp
   </div>
 
   <div class="stats" id="stats"></div>
-  <div class="progress"><div class="track"><i id="bar"></i></div><small id="prog"></small></div>
+  <div class="progress"><div class="track"><i id="bar"></i></div><small id="prog"></small>
+    <button class="btn" id="guideBtn">Как работать</button></div>
 
   <div class="bar">
     <div class="search">
@@ -231,6 +251,21 @@ label.lbl{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:upp
     <button class="x" onclick="closeDrawer()" aria-label="Закрыть">×</button></div>
   <div class="dbody" id="dBody"></div>
 </aside>
+<div class="guide" id="guide">
+  <div class="gbox">
+    <h2>Что делать с базой</h2>
+    <div class="gm">6 шагов. 20 звонков в день — это 1–3 встречи.</div>
+    <div class="gstep"><b>1</b><p>Начни с фильтра <strong>A</strong> — горячие: нет сайта, сильная карточка, есть бюджет.<small>218 компаний. Это первые 2–3 дня обзвона.</small></p></div>
+    <div class="gstep"><b>2</b><p>Звони по 20 в день. Первая фраза уже в карточке — читай как есть, не импровизируй в первый раз.<small>Кнопка «Позвонить» — в один тап.</small></p></div>
+    <div class="gstep"><b>3</b><p>После каждого звонка отметь статус: перезвонить / встреча / отказ.<small>Без статуса база не покажет прогресс и ты позвонишь дважды.</small></p></div>
+    <div class="gstep"><b>4</b><p>«Перезвонить» — вернись в тот же день или на следующее утро, пока тёплый.<small>Не откладывай на неделю — остывает.</small></p></div>
+    <div class="gstep"><b>5</b><p>Назначил встречу — открой портфолио и покажи 1–2 кейса под его сегмент.<small>Не «вот моё портфолио», а «вот похожая задача и результат».</small></p></div>
+    <div class="gstep"><b>6</b><p>Договорились — передай Глебу: сегмент, телефон, что обещали и к какому сроку.<small>Дальше смета и запуск.</small></p></div>
+    <div class="gkpi"><span>20 звонков/день</span><span>100/нед</span><span>1–3 встречи</span><span>25% встреча → сделка</span></div>
+    <div class="gactions"><button class="btn green" onclick="closeGuide()">Понятно</button>
+      <a class="btn" href="https://glebl21.github.io/portfolio/" target="_blank" rel="noopener">Портфолио</a></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -255,8 +290,10 @@ function stats(){
   $('stats').innerHTML=[['Всего',DATA.length],['Без сайта',noSite],['Горячие A',A],['Ср. рейтинг',avg]]
     .map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
   const done=DATA.filter(x=>(store[x.id]||{}).s&&store[x.id].s!=='new').length;
+  const today=new Date().toDateString();
+  const todayDone=Object.values(store).filter(r=>r.t&&new Date(r.t).toDateString()===today).length;
   $('bar').style.width=(DATA.length?Math.round(done/DATA.length*100):0)+'%';
-  $('prog').textContent=`${done} из ${DATA.length} обработано`;
+  $('prog').textContent=`${done} из ${DATA.length} · сегодня ${todayDone}`;
 }
 function segs(){const s=[...new Set(DATA.map(x=>x.segment))].sort();
   $('seg').innerHTML='<option value="">Все сегменты</option>'+s.map(v=>`<option>${esc(v)}</option>`).join('');}
@@ -335,7 +372,7 @@ function openDrawer(id){
 }
 function closeDrawer(){$('drawer').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');
   $('scrim').classList.remove('on');render();}
-function setStatus(id,v){store[id]=store[id]||{};store[id].s=v;save();toast('Статус: '+(ST[v]||v));}
+function setStatus(id,v){store[id]=store[id]||{};store[id].s=v;store[id].t=Date.now();save();stats();toast('Статус: '+(ST[v]||v));}
 function setNote(id,v){store[id]=store[id]||{};store[id].n=v;save();}
 function planText(x){const V=VARIANTS[x.v]||{pain:'',offers:[],questions:[]};
   const p={pain:V.pain,offers:V.offers,questions:V.questions,headline:x.headline,script:x.script,reason:x.reason};
@@ -376,7 +413,10 @@ $('onlynew').addEventListener('click',()=>{onlyNew=!onlyNew;
   $('onlynew').setAttribute('aria-pressed',onlyNew?'true':'false');apply();});
 $('more').addEventListener('click',()=>{page++;render();});
 $('csv').addEventListener('click',exportCsv);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeGuide();}});
+function closeGuide(){$('guide').classList.remove('on');}
+$('guideBtn').addEventListener('click',()=>$('guide').classList.add('on'));
+$('guide').addEventListener('click',e=>{if(e.target.id==='guide')closeGuide();});
 const tb=$('themeBtn');
 function syncTheme(){const d=document.documentElement.getAttribute('data-theme')==='dark';
   tb.textContent=d?'☀':'☾';tb.title=d?'Светлая тема':'Тёмная тема';}
