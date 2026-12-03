@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('tomsk_theme');if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#EEF2EF">
 <meta property="og:title" content="Томск — база для обзвона">
@@ -13,8 +14,19 @@
   --mut:#50645A; --line:#D6E1D9; --line2:#B9CBBF;
   --green:#0E7A43; --green-soft:#E6F3EA; --red:#B8402A; --red-soft:#FBEAE6;
   --blue:#2F6BB0; --blue-soft:#E8F0FA; --gold:#A96A12; --gold-soft:#FBF1DE;
+  --card2:#F7FAF8; --chip:#F1F5F2; --track:#DDE7DF; --pain-bg:#FFF8F6; --pain-line:#F0D6CF;
   --r:18px;
 }
+html[data-theme="dark"]{
+  --bg:#0F1512; --card:#161E19; --ink:#E9F0EA; --ink2:#C3D1C7; --mut:#9DAFA4;
+  --line:#2A362F; --line2:#3C4D43; --green:#46C983; --green-soft:#13301F;
+  --red:#F0836B; --red-soft:#2E1A16; --blue:#83B4EC; --blue-soft:#16233A;
+  --gold:#E3B663; --gold-soft:#2B2415; --card2:#121A15; --chip:#1B2620;
+  --track:#26322B; --pain-bg:#241713; --pain-line:#4A2A22;
+}
+html[data-theme="dark"] body{background:var(--bg)}
+html[data-theme="dark"] .price,html[data-theme="dark"] .p{color:var(--green)}
+html[data-theme="dark"] .btn.green,html[data-theme="dark"] .btn.on,html[data-theme="dark"] .pri.A{color:#072014}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -28,6 +40,9 @@ a{color:inherit}
 .brand{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
 .brand span{color:var(--green)}
 .brand i{font-style:normal;color:var(--mut);font-weight:600}
+.theme{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line2);
+  background:var(--card);color:var(--ink2);font-size:18px;cursor:pointer;line-height:1}
+.theme:hover{border-color:var(--green);color:var(--green)}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.08;letter-spacing:-.8px;margin:8px 0 6px;font-weight:800}
 .sub{color:var(--mut);font-size:15px;max-width:680px;margin:0}
 .total{display:none}
@@ -40,26 +55,26 @@ h1{font-size:clamp(26px,4vw,38px);line-height:1.08;letter-spacing:-.8px;margin:8
 .stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.6px}
 .stat span{font-size:12px;color:var(--mut)}
 .progress{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.track{flex:1;height:8px;border-radius:99px;background:#DDE7DF;overflow:hidden}
+.track{flex:1;height:8px;border-radius:99px;background:var(--track);overflow:hidden}
 .track i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
 .progress small{font-weight:700;font-size:13px;color:var(--ink2);white-space:nowrap}
 
 /* toolbar */
-.bar{position:sticky;top:0;z-index:30;background:rgba(238,242,239,.96);backdrop-filter:blur(8px);
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);padding:10px 0;margin:0 -18px 16px;padding-left:18px;padding-right:18px;
   display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.search{flex:1;min-width:190px;display:flex;align-items:center;gap:8px;background:#fff;
+.search{flex:1;min-width:190px;display:flex;align-items:center;gap:8px;background:var(--card);
   border:1.5px solid var(--line2);border-radius:12px;padding:0 12px;height:44px}
 .search:focus-within{border-color:var(--green)}
 .search input{border:0;outline:none;background:none;width:100%;font-size:15px}
-select{height:44px;background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:0 10px;font-size:14px}
-.seg{display:flex;background:#fff;border:1.5px solid var(--line2);border-radius:12px;overflow:hidden;height:44px}
+select{height:44px;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:0 10px;font-size:14px}
+.seg{display:flex;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;overflow:hidden;height:44px}
 .seg button{background:none;border:0;border-right:1px solid var(--line);padding:0 13px;font-weight:700;
   font-size:13px;color:var(--mut);cursor:pointer}
 .seg button:last-child{border-right:0}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 .btn{height:44px;display:inline-flex;align-items:center;justify-content:center;line-height:1;
-  background:#fff;border:1.5px solid var(--line2);border-radius:12px;padding:0 14px;
+  background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:0 14px;
   font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--green);color:var(--green)}
 .btn.on{background:var(--green);border-color:var(--green);color:#fff}
@@ -73,15 +88,15 @@ a.btn{text-decoration:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px 14px;
   display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:box-shadow .12s,border-color .12s}
 .card:hover{border-color:var(--line2);box-shadow:0 8px 24px rgba(12,26,18,.07)}
-.card.done{background:#F7FAF8}
+.card.done{background:var(--card2)}
 .tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pri{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.02em;
   padding:4px 9px;border-radius:99px}
 .pri.A{background:var(--green);color:#fff}
 .pri.B{background:var(--blue-soft);color:var(--blue)}
-.pri.C{background:#E9EEEB;color:var(--ink2)}
+.pri.C{background:var(--chip);color:var(--ink2)}
 .pri .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
-.seg-tag{font-size:12px;color:var(--ink2);background:#F1F5F2;border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.seg-tag{font-size:12px;color:var(--ink2);background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
 .site-tag{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--green-soft);
   border:1px solid #CFE6D8;color:var(--green)}
 .site-tag.none{background:var(--red-soft);border-color:#F0D6CF;color:var(--red)}
@@ -105,7 +120,7 @@ a.btn{text-decoration:none}
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(12,26,18,.42);opacity:0;pointer-events:none;transition:.15s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:#fff;z-index:50;
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--card);z-index:50;
   transform:translateX(100%);transition:transform .2s ease;display:flex;flex-direction:column;
   box-shadow:-20px 0 60px rgba(12,26,18,.16)}
 .drawer.on{transform:none}
@@ -113,14 +128,14 @@ a.btn{text-decoration:none}
 .dtop h2{margin:0;font-size:23px;line-height:1.15;letter-spacing:-.4px;font-weight:800}
 .dtop .m{font-size:13px;color:var(--mut);margin-top:4px}
 .x{margin-left:auto;flex:none;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line2);
-  background:#fff;font-size:20px;cursor:pointer;color:var(--ink2)}
+  background:var(--card);font-size:20px;cursor:pointer;color:var(--ink2)}
 .x:hover{border-color:var(--green);color:var(--green)}
 .dbody{padding:16px 20px 28px;overflow:auto}
 .sec{margin-bottom:18px}
 .sec h4{margin:0 0 8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.pain{background:#FFF8F6;border:1px solid #F0D6CF;border-left:4px solid var(--red);border-radius:10px;
+.pain{background:var(--pain-bg);border:1px solid var(--pain-line);border-left:4px solid var(--red);border-radius:10px;
   padding:12px 14px;font-size:15px;line-height:1.45}
-.script{background:#F6F9F7;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+.script{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
   font-size:15px;line-height:1.5;white-space:pre-wrap}
 .offers{display:grid;gap:8px}
 .offer{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;
@@ -134,7 +149,7 @@ label.lbl{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:upp
 .status-in{display:grid;gap:8px}
 .status-in select{height:44px;width:100%}
 .status-in textarea{width:100%;min-height:64px;resize:vertical;border:1.5px solid var(--line2);
-  border-radius:12px;padding:10px 12px;font-size:14px;outline:none;background:#fff}
+  border-radius:12px;padding:10px 12px;font-size:14px;outline:none;background:var(--card)}
 .status-in textarea:focus{border-color:var(--green)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .actions .btn,.actions a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;height:48px}
@@ -176,6 +191,7 @@ label.lbl{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:upp
       <h1>Томск — база для обзвона</h1>
       <p class="sub">8406 компаний с телефонами. Выбери компанию — откроется план: ситуация, что предложить с ценами, вопросы и первая фраза. Статус звонка сохраняется.</p>
     </div>
+    <button class="theme" id="themeBtn" aria-label="Сменить тему" title="Тема">◐</button>
     <div class="total"><b>8406</b><span>контактов</span></div>
   </div>
 
@@ -361,6 +377,13 @@ $('onlynew').addEventListener('click',()=>{onlyNew=!onlyNew;
 $('more').addEventListener('click',()=>{page++;render();});
 $('csv').addEventListener('click',exportCsv);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+const tb=$('themeBtn');
+function syncTheme(){const d=document.documentElement.getAttribute('data-theme')==='dark';
+  tb.textContent=d?'☀':'☾';tb.title=d?'Светлая тема':'Тёмная тема';}
+tb.addEventListener('click',()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';
+  const n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);
+  try{localStorage.setItem('tomsk_theme',n)}catch(e){};syncTheme();});
+syncTheme();
 segs();apply();
 </script>
 </body></html>
