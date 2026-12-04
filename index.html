@@ -51,7 +51,7 @@ h1{font-size:clamp(26px,4vw,38px);line-height:1.08;letter-spacing:-.8px;margin:8
 .total span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:18px 0 14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.6px}
 .stat span{font-size:12px;color:var(--mut)}
@@ -241,6 +241,7 @@ html[data-theme="dark"] .gstep b{color:#072014}
       <option value="reviews">По отзывам</option>
       <option value="name">По названию</option>
     </select>
+    <button class="btn" id="todayBtn" aria-pressed="false">На сегодня</button>
     <button class="btn" id="csv">Экспорт CSV</button>
   </div>
 
@@ -283,7 +284,7 @@ const LS = 'tomsk_calls_d1c79db5';
 const ST = {new:'Новый',no_answer:'Не дозвонились',callback:'Перезвонить',meeting:'Встреча',client:'Клиент',not_interested:'Отказ'};
 const PRI = {A:'A · горячий',B:'B · тёплый',C:'C · холодный'};
 let store={}; try{store=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){store={}}
-let page=0, filtered=DATA.slice(), onlyNew=false, pri='';
+let page=0, filtered=DATA.slice(), onlyNew=false, todayOnly=false, pri='';
 const $=id=>document.getElementById(id);
 const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const stars=r=>r?(Math.round(r*10)/10).toFixed(1):'—';
@@ -294,7 +295,9 @@ function stats(){
   const noSite=DATA.filter(x=>!x.website).length, A=DATA.filter(x=>x.priority==='A').length;
   const rated=DATA.filter(x=>x.rating!=null);
   const avg=rated.length?(rated.reduce((s,x)=>s+x.rating,0)/rated.length).toFixed(2):'—';
-  $('stats').innerHTML=[['Всего',DATA.length],['Без сайта',noSite],['Горячие A',A],['Ср. рейтинг',avg]]
+  const callbacks=DATA.filter(x=>(store[x.id]||{}).s==='callback').length;
+  $('stats').innerHTML=[['Всего',DATA.length],['Без сайта',noSite],['Горячие A',A],
+      ['Перезвонить',callbacks],['Ср. рейтинг',avg]]
     .map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
   const done=DATA.filter(x=>(store[x.id]||{}).s&&store[x.id].s!=='new').length;
   const today=new Date().toDateString();
@@ -310,10 +313,13 @@ function apply(){
     if(seg&&x.segment!==seg)return false;
     if(pri&&x.priority!==pri)return false;
     if(onlyNew){const s=(store[x.id]||{}).s;if(s&&s!=='new')return false;}
+    if(todayOnly){const s=(store[x.id]||{}).s;if(!(s==='callback'||(!s&&x.priority==='A')))return false;}
     if(q){const b=(x.name+' '+x.address+' '+x.segment+' '+x.category).toLowerCase();if(!b.includes(q))return false;}
     return true;});
   const RANK={A:0,B:1,C:2};
-  const cmp={pri:(a,b)=>(RANK[a.priority]-RANK[b.priority])||b.score-a.score,
+  const stt=x=>(store[x.id]||{}).s;
+  const cmp={pri:(a,b)=>{if(todayOnly){const x=stt(a)==='callback'?0:1,y=stt(b)==='callback'?0:1;if(x!==y)return x-y;}
+      return (RANK[a.priority]-RANK[b.priority])||b.score-a.score;},
     rating:(a,b)=>(b.rating||0)-(a.rating||0),reviews:(a,b)=>(b.reviews||0)-(a.reviews||0),
     name:(a,b)=>a.name.localeCompare(b.name,'ru')}[$('sort').value];
   filtered.sort(cmp);page=0;render();stats();
@@ -458,6 +464,10 @@ document.querySelectorAll('#pri button').forEach(b=>b.addEventListener('click',(
 $('onlynew').addEventListener('click',()=>{onlyNew=!onlyNew;
   $('onlynew').classList.toggle('on',onlyNew);
   $('onlynew').setAttribute('aria-pressed',onlyNew?'true':'false');apply();});
+$('todayBtn').addEventListener('click',()=>{todayOnly=!todayOnly;
+  $('todayBtn').classList.toggle('on',todayOnly);
+  $('todayBtn').setAttribute('aria-pressed',todayOnly?'true':'false');
+  window.scrollTo({top:0});apply();});
 $('more').addEventListener('click',()=>{page++;render(true);});
 $('csv').addEventListener('click',exportCsv);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeGuide();}});
@@ -471,9 +481,10 @@ $('drawer').addEventListener('keydown',e=>trapTab(e,$('drawer')));
 $('guide').addEventListener('click',e=>{if(e.target.id==='guide')closeGuide();});
 $('aCount').textContent=DATA.filter(x=>x.priority==='A').length;
 $('resetBtn').addEventListener('click',()=>{
-  $('q').value='';$('seg').value='';onlyNew=false;
+  $('q').value='';$('seg').value='';onlyNew=false;todayOnly=false;
   document.querySelectorAll('#pri button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===''?'true':'false'));
   $('onlynew').classList.remove('on');$('onlynew').setAttribute('aria-pressed','false');
+  $('todayBtn').classList.remove('on');$('todayBtn').setAttribute('aria-pressed','false');
   pri='';apply();});
 const tb=$('themeBtn');
 function syncTheme(){const d=document.documentElement.getAttribute('data-theme')==='dark';
