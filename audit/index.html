@@ -17,6 +17,13 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 thead th{background:var(--soft);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
 tbody tr:last-child td{border-bottom:0}
 tbody th{font-weight:600;width:190px}
+th,td{overflow-wrap:anywhere}
+@media(max-width:700px){
+  table{table-layout:fixed}
+  tbody th{width:auto}
+  th,td{padding:8px;font-size:13.5px}
+  h1{font-size:26px}
+}
 a{color:var(--green)}.note{background:var(--card);border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin:12px 0}
 .warn{border-left-color:var(--red)}ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
