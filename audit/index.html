@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудит базы Томска</title>
+<style>
+:root{--bg:#F2F6F2;--card:#fff;--ink:#0C1A12;--mut:#50645A;--line:#D6E1D9;--green:#14804A;--soft:#E6F2EA;--red:#B3261E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:34px;letter-spacing:-.6px;margin:0 0 6px}h2{font-size:22px;margin:34px 0 12px}
+.sub{color:var(--mut);margin:0 0 24px}.back{display:inline-block;margin-bottom:22px;color:var(--green);text-decoration:none;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.k b{display:block;font-size:30px;letter-spacing:-.5px}.k span{color:var(--mut);font-size:13px}
+.k.hot b{color:var(--green)}.k.warn b{color:var(--red)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--soft);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600;width:190px}
+a{color:var(--green)}.note{background:var(--card);border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin:12px 0}
+.warn{border-left-color:var(--red)}ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:600}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+footer{margin-top:36px;color:var(--mut);font-size:13px}
+</style></head><body><div class="wrap">
+<a class="back" href="../">← К базе обзвона</a>
+<h1>Аудит базы Томска</h1>
+<p class="sub">Что проверено, что найдено и что осталось. Дата сборки: 2026-12-08.</p>
+
+<div class="kpi">
+  <div class="k"><b>8406</b><span>всего записей</span></div>
+  <div class="k hot"><b>0</b><span>ничего нет сейчас</span></div>
+  <div class="k"><b>358</b><span>проверено вебом</span></div>
+  <div class="k hot"><b>323</b><span>подтверждённо пусто</span></div>
+  <div class="k warn"><b>35</b><span>нашлось присутствие</span></div>
+  <div class="k"><b>323</b><span>приоритет A</span></div>
+</div>
+
+<h2>Потоки: что у бизнеса есть</h2>
+<table><thead><tr><th>Поток</th><th>Записей</th><th>Доля</th><th>Что предлагаем</th></tr></thead>
+<tbody><tr><th>Свой сайт</th><td>4121</td><td>49.0%</td><td>аудит заявок</td></tr><tr><th>Соцсеть</th><td>2598</td><td>30.9%</td><td>лендинг + запись</td></tr><tr><th>Ничего нет</th><td>1163</td><td>13.8%</td><td>сайт под ключ</td></tr><tr><th>Система записи</th><td>418</td><td>5.0%</td><td>сайт поверх записи</td></tr><tr><th>Лендинг 2ГИС</th><td>63</td><td>0.7%</td><td>свой сайт</td></tr><tr><th>Визитка</th><td>0</td><td>0.0%</td><td>лендинг + запись</td></tr></tbody></table>
+<p class="sub">Поток определяется по полям карточки: сайт, профиль, соцсеть, система записи, лендинг 2ГИС. Пустая колонка «Сайт» не значит «сайта нет».</p>
+
+<h2>Веб-проверка пустых</h2>
+<div class="note">
+Проверены все <b>358</b> записей приоритета A по открытым источникам (поиск + официальные страницы).
+Подтверждённо пусто: <b>323</b>. Нашлось присутствие: <b>35</b> — они исключены из списка «сайта нет».
+</div>
+<table><thead><tr><th>Результат</th><th>Записей</th></tr></thead><tbody>
+<tr><th>Подтверждённо пусто</th><td>312</td></tr><tr><th>Нашёлся сайт</th><td>23</td></tr><tr><th>Нашлась соцсеть</th><td>11</td></tr><tr><th>Нужно уточнить</th><td>11</td></tr><tr><th>Нашлась бронь</th><td>1</td></tr>
+</tbody></table>
+
+<h2>Что нашлось в вебе</h2>
+<table><thead><tr><th>Компания</th><th>Сегмент</th><th>Что нашлось</th><th>Ссылка</th></tr></thead>
+<tbody><tr><td>Unami, кафе-бар</td><td>HoReCa</td><td>Нашлась соцсеть</td><td><a href="https://www.instagram.com/unami.izakaya" target="_blank" rel="noopener">https://www.instagram.com/unami.izakaya</a></td></tr><tr><td>Твоя булочная, пекарня-кондитерская</td><td>HoReCa</td><td>Нашлась соцсеть</td><td><a href="https://vk.com/bulochnaya.tomsk" target="_blank" rel="noopener">https://vk.com/bulochnaya.tomsk</a></td></tr><tr><td>Убойная Фобойная, лапшичная-азиатское бистро</td><td>HoReCa</td><td>Нашёлся сайт</td><td><a href="https://foboynaya.ru" target="_blank" rel="noopener">https://foboynaya.ru</a></td></tr><tr><td>Сладкарница, семейная пекарня</td><td>HoReCa</td><td>Нашлась соцсеть</td><td><a href="https://vk.com/sladkarnica_tomsk" target="_blank" rel="noopener">https://vk.com/sladkarnica_tomsk</a></td></tr><tr><td>Рис да Барбарис, кафе</td><td>HoReCa</td><td>Нашлась соцсеть</td><td><a href="https://instagram.com/ris_da_barbaris" target="_blank" rel="noopener">https://instagram.com/ris_da_barbaris</a></td></tr><tr><td>Штат 70, гриль-хаус</td><td>HoReCa</td><td>Нашлась соцсеть</td><td><a href="https://www.instagram.com/state_70" target="_blank" rel="noopener">https://www.instagram.com/state_70</a></td></tr><tr><td>АКПП Транс Сервис</td><td>Авто</td><td>Нашлась соцсеть</td><td><a href="https://max.ru/79234092952" target="_blank" rel="noopener">https://max.ru/79234092952</a></td></tr><tr><td>Дакар, автосервис</td><td>Авто</td><td>Нашлась соцсеть</td><td><a href="https://instagram.com/avtoservis_dakar" target="_blank" rel="noopener">https://instagram.com/avtoservis_dakar</a></td></tr><tr><td>Мойдодыр, автомойка</td><td>Авто</td><td>Нашлась соцсеть</td><td><a href="https://vk.com/public164961537" target="_blank" rel="noopener">https://vk.com/public164961537</a></td></tr><tr><td>Папа стекольщик, мастерская по ремонту и установке автостекол</td><td>Авто</td><td>Нашлась соцсеть</td><td><a href="https://ok.ru/group/54290690146504" target="_blank" rel="noopener">https://ok.ru/group/54290690146504</a></td></tr><tr><td>150 bar, теплая автомойка самообслуживания</td><td>Авто</td><td>Нашёлся сайт</td><td><a href="https://tomsk.150bar.ru" target="_blank" rel="noopener">https://tomsk.150bar.ru</a></td></tr><tr><td>Oil70</td><td>Авто</td><td>Нашёлся сайт</td><td><a href="https://oil70.ru" target="_blank" rel="noopener">https://oil70.ru</a></td></tr><tr><td>Триплекс на Шевченко</td><td>Авто</td><td>Нашёлся сайт</td><td><a href="triplex.tomsk.ru" target="_blank" rel="noopener">triplex.tomsk.ru</a></td></tr><tr><td>Центр медицинской реабилитации</td><td>Красота</td><td>Нашёлся сайт</td><td><a href="https://med.tomsk.ru" target="_blank" rel="noopener">https://med.tomsk.ru</a></td></tr><tr><td>Кабинет эстетической медицины</td><td>Красота</td><td>Нашёлся сайт</td><td><a href="lc.tomsk.ru" target="_blank" rel="noopener">lc.tomsk.ru</a></td></tr><tr><td>Томмедикус, стоматологический центр</td><td>Медицина</td><td>Нашлась соцсеть</td><td><a href="https://vk.com/tommedicus" target="_blank" rel="noopener">https://vk.com/tommedicus</a></td></tr><tr><td>Улыбка, стоматологическая клиника</td><td>Медицина</td><td>Нашёлся сайт</td><td><a href="https://tomsmile.ru" target="_blank" rel="noopener">https://tomsmile.ru</a></td></tr><tr><td>Областной эндокринологический амбулаторный центр, отделение платных услуг</td><td>Медицина</td><td>Нашёлся сайт</td><td><a href="https://okb-tomsk.gosuslugi.ru" target="_blank" rel="noopener">https://okb-tomsk.gosuslugi.ru</a></td></tr><tr><td>Академия здоровья, медицинская клиника</td><td>Медицина</td><td>Нашёлся сайт</td><td><a href="https://akademiyazdoroviya.ru" target="_blank" rel="noopener">https://akademiyazdoroviya.ru</a></td></tr><tr><td>Детская поликлиника №1</td><td>Медицина</td><td>Нашёлся сайт</td><td><a href="https://dgb2.tom.ru" target="_blank" rel="noopener">https://dgb2.tom.ru</a></td></tr><tr><td>Центр мануальной медицины</td><td>Медицина</td><td>Нашёлся сайт</td><td><a href="mosmed.tomsk.ru" target="_blank" rel="noopener">mosmed.tomsk.ru</a></td></tr><tr><td>Частная детская клиника</td><td>Медицина</td><td>Нашёлся сайт</td><td><a href="482030.ru" target="_blank" rel="noopener">482030.ru</a></td></tr><tr><td>Стальтом, производственная компания</td><td>Производство</td><td>Нашёлся сайт</td><td><a href="https://steeltom.ru" target="_blank" rel="noopener">https://steeltom.ru</a></td></tr><tr><td>Улыбка, магазин одежды</td><td>Ритейл</td><td>Нашлась соцсеть</td><td><a href="https://t.me/ylibka_v_tomske" target="_blank" rel="noopener">https://t.me/ylibka_v_tomske</a></td></tr><tr><td>Медвежий мыс, магазин товаров для охоты, рыбалки и туризма</td><td>Ритейл</td><td>Нашёлся сайт</td><td><a href="https://taigatomsk.ru" target="_blank" rel="noopener">https://taigatomsk.ru</a></td></tr><tr><td>Тиск, управляющая компания</td><td>Стройка/ремонт</td><td>Нашёлся сайт</td><td><a href="https://ku.tisk.su" target="_blank" rel="noopener">https://ku.tisk.su</a></td></tr><tr><td>1&amp;3 Строительство</td><td>Стройка/ремонт</td><td>Нашёлся сайт</td><td><a href="https://odinitri.ru" target="_blank" rel="noopener">https://odinitri.ru</a></td></tr><tr><td>Гост70, оконный сервис</td><td>Стройка/ремонт</td><td>Нашёлся сайт</td><td><a href="https://gost70.clients.site/" target="_blank" rel="noopener">https://gost70.clients.site/</a></td></tr><tr><td>Домостроев, строительная компания</td><td>Стройка/ремонт</td><td>Нашёлся сайт</td><td><a href="http://domo-stroev.ru" target="_blank" rel="noopener">http://domo-stroev.ru</a></td></tr><tr><td>Лока</td><td>Стройка/ремонт</td><td>Нашёлся сайт</td><td><a href="lokastandart.ru" target="_blank" rel="noopener">lokastandart.ru</a></td></tr><tr><td>Памир</td><td>Стройка/ремонт</td><td>Нашёлся сайт</td><td><a href="skpamir.ru" target="_blank" rel="noopener">skpamir.ru</a></td></tr><tr><td>Сайдинг Мастер</td><td>Стройка/ремонт</td><td>Нашёлся сайт</td><td><a href="facade-tomsk.ru" target="_blank" rel="noopener">facade-tomsk.ru</a></td></tr><tr><td>Бельведер, гостиница</td><td>Туризм</td><td>Нашлась бронь</td><td><a href="https://vk.com/belvederehotel" target="_blank" rel="noopener">https://vk.com/belvederehotel</a></td></tr><tr><td>Хлестаков, гостевой дом</td><td>Туризм</td><td>Нашёлся сайт</td><td><a href="https://hlestakov.com" target="_blank" rel="noopener">https://hlestakov.com</a></td></tr><tr><td>Кировская коллегия адвокатов Томской области</td><td>Услуги B2B</td><td>Нашёлся сайт</td><td><a href="advokattom.ru" target="_blank" rel="noopener">advokattom.ru</a></td></tr></tbody></table>
+
+<h2>Кого звонить первыми</h2>
+<table><thead><tr><th>Компания</th><th>Сегмент</th><th>Телефон</th><th>Адрес</th><th>Предложить</th></tr></thead>
+<tbody><tr><td>БиоВетЦентр Максимова, клиника</td><td>Медицина</td><td>+73822402020</td><td>проспект Ленина, 225 ст1</td><td>Сайт ветклиники с записью — 35–60 тыс ₽</td></tr><tr><td>ШаурЛенд</td><td>HoReCa</td><td>+79521567081</td><td>Красноармейская улица, 44 ст1</td><td>Сайт с меню и бронью — 35–60 тыс ₽</td></tr><tr><td>Автолюкс, автокомплекс</td><td>Авто</td><td>+73822979070</td><td>Иркутский тракт, 61 ст8</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>Manl, шиномонтажная мастерская</td><td>Авто</td><td>+79994995747</td><td>улица Говорова, 48а</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>Шаверма, кафе быстрого питания</td><td>HoReCa</td><td>+79539225611</td><td>Комсомольский проспект, 77</td><td>Сайт с меню и бронью — 35–60 тыс ₽</td></tr><tr><td>Ниже нуля, мастерская по ремонту и заправке автокондиционеров</td><td>Авто</td><td>+79138046381</td><td>Рабочий переулок, 31 ст1</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>Фотографъ, центр оперативной полиграфии и фотопечати</td><td>Event</td><td>+73822755553</td><td>Иркутский тракт, 56</td><td>Сайт-портфолио — 35–60 тыс ₽</td></tr><tr><td>3D-развал, центр по регулировке развал-схождения</td><td>Авто</td><td>+73822255069</td><td>Витимская улица, 1</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>МаксАвто</td><td>Авто</td><td>+73822573822</td><td>улица Ивановского, 10/1 ст7</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>Нотариус Гордиевских Дмитрий Алексеевич</td><td>Услуги B2B</td><td>+73822412980</td><td>улица Елизаровых, 6</td><td>Сайт-визитка с услугами — 35–60 тыс ₽</td></tr><tr><td>Сдоба, пекарня</td><td>HoReCa</td><td>+79835984687</td><td>проспект Фрунзе, 100а</td><td>Сайт с меню и бронью — 35–60 тыс ₽</td></tr><tr><td>Вокруг света, семейное кафе</td><td>HoReCa</td><td>+73822433699</td><td>улица Вершинина, 24в</td><td>Сайт с меню и бронью — 35–60 тыс ₽</td></tr><tr><td>Brooklyn, автоцентр</td><td>Авто</td><td>+73822229464</td><td>Витимская улица, 1</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>Сыр-Бор, кафе</td><td>HoReCa</td><td>+79833482173</td><td>Московский тракт, 2г</td><td>Сайт с меню и бронью — 35–60 тыс ₽</td></tr><tr><td>Apple Prime</td><td>Ритейл</td><td>+79953724504</td><td>Красноармейская улица, 101Б</td><td>Интернет-магазин — 35–60 тыс ₽</td></tr><tr><td>На Транспортной, автокомплекс</td><td>Авто</td><td>+73822234747</td><td>Транспортная улица, 29а</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>Ink Wave Tattoo</td><td>Красота</td><td>+79832251617</td><td>Большая Подгорная улица, 87</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>На Углях, кафе</td><td>HoReCa</td><td>+73822303299</td><td>Ивана Черных, 103а</td><td>Сайт с меню и бронью — 35–60 тыс ₽</td></tr><tr><td>Вместе Мы, центр ранней коррекции, развития и АВА-терапии</td><td>Образование</td><td>+79528856911</td><td>1-я Рабочая улица, 31</td><td>Сайт курсов с записью — 35–60 тыс ₽</td></tr><tr><td>Сервис по ремонту брелка автосигнализации</td><td>Услуги B2B</td><td>+79528943710</td><td>—</td><td>Сайт-визитка с услугами — 35–60 тыс ₽</td></tr><tr><td>Нотариус Маметьева Е.В.</td><td>Услуги B2B</td><td>+73822409137</td><td>переулок Сакко, 2 ст7</td><td>Сайт-визитка с услугами — 35–60 тыс ₽</td></tr><tr><td>у Слона, шашлычная</td><td>HoReCa</td><td>+79539272253</td><td>Соляная площадь, 6/2</td><td>Сайт с меню и бронью — 35–60 тыс ₽</td></tr><tr><td>Леди шах, салон красоты</td><td>Красота</td><td>+79627866311</td><td>Нижне-Луговая улица, 85</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>Аквасити, автомойка</td><td>Авто</td><td>+79095439439</td><td>Урожайный переулок, 27а</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr><tr><td>Авто-Кик, автосервис кузовного ремонта</td><td>Авто</td><td>+79293730605</td><td>Севастопольская улица, 73</td><td>Сайт с онлайн-записью — 35–60 тыс ₽</td></tr></tbody></table>
+
+<h2>Метод</h2>
+<ul>
+<li>База собрана из 2ГИС, OpenStreetMap и Яндекс.Карт, дедуплицирована по филиалам.</li>
+<li>Поток считается по фактическому присутствию, а не по пустой колонке.</li>
+<li>Проверка вебом: поиск «название + адрес + Томск», сверка адреса или телефона, официальный сайт/профиль компании. Справочники за сайт не считаются.</li>
+<li>Ошибка загрузки страницы не считается закрытием бизнеса.</li>
+</ul>
+
+<h2>Ограничения</h2>
+<div class="note warn">
+<ul>
+<li>Соцсети поисковики индексируют плохо: «подтверждённо пусто» — нижняя граница, у части может быть VK, не попавший в выдачу.</li>
+<li>Наличие сайта не значит, что он живой и даёт заявки.</li>
+<li>Дозвон, доступность номера и фактическая работа филиала отдельной проверкой не подтверждены.</li>
+</ul>
+</div>
+
+<div class="btns">
+  <a class="btn green" href="../">Открыть базу обзвона</a>
+  <a class="btn" href="empty_web_summary.csv">Скачать проверку (CSV)</a>
+  <a class="btn" href="../leads.csv">Скачать базу (CSV)</a>
+</div>
+<footer>Всего строк: 8406. Проверка пустых: 358. Найдено: 35. Подтверждено пусто: 323.</footer>
+</div>
+<script type="application/json" id="audit-data">{&quot;total&quot;: 8406, &quot;flows&quot;: {&quot;Ничего нет&quot;: 1163, &quot;Соцсеть&quot;: 2598, &quot;Лендинг 2ГИС&quot;: 63, &quot;Профиль-визитка&quot;: 43, &quot;Система записи&quot;: 418, &quot;Свой сайт&quot;: 4121}, &quot;prio&quot;: {&quot;A&quot;: 323, &quot;B&quot;: 2367, &quot;C&quot;: 1575, &quot;D&quot;: 4141}, &quot;web_checked&quot;: 358, &quot;web_status&quot;: {&quot;has_social&quot;: 11, &quot;still_empty&quot;: 312, &quot;unclear&quot;: 11, &quot;has_site&quot;: 23, &quot;has_booking&quot;: 1}, &quot;found&quot;: 35, &quot;confirmed&quot;: 323}</script>
+</body></html>
